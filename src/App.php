@@ -4,7 +4,6 @@ namespace PUXT;
 
 use Error;
 use Exception;
-use Laminas\Config\Config;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Diactoros\Response\JsonResponse;
 use Laminas\Diactoros\ServerRequestFactory;
