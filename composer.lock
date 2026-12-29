@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eec1c44c87e9b3136ccbfe3f26925c99",
+    "content-hash": "c33bca160b97e00c8ffb8cdd6e49b373",
     "packages": [
         {
             "name": "fig/http-message-util",
