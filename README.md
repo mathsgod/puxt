@@ -6,7 +6,16 @@ or a PSR-7 response to control the status, headers and body.
 
 This guide targets **`main`** and requires **PHP 8.3+** and **Composer 2**.
 The examples use [PUXT Config](https://github.com/mathsgod/puxt-config) and
-Flysystem 3. Earlier releases may use different dependencies.
+Flysystem 3 and League Route 7. Earlier releases may use different dependencies.
+
+### Upgrading from 3.3.0
+
+League Route 7 requires PSR Container 2. This branch uses Laminas ServiceManager 4
+and its reflection factory for constructor injection. Replace type hints and
+service lookups for `Laminas\Di\InjectorInterface` with `PUXT\Injector`.
+The `$app->getInjector()->create(MyMiddleware::class)` call still works.
+For custom constructor arguments, register a factory with the service manager.
+Applications pinned to ServiceManager 3 need to update their constraints first.
 
 ## Quick start
 

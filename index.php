@@ -1,6 +1,6 @@
 <?php
 
-use Laminas\Di\Injector;
+use PUXT\Injector;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Diactoros\ServerRequest;
 use Laminas\Diactoros\ServerRequestFactory;

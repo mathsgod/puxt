@@ -24,16 +24,15 @@
         "psr/http-server-middleware": "^1.0",
         "laminas/laminas-httphandlerrunner": "^2.1",
         "psr/http-server-handler": "^1.0",
-        "league/route": "^5.1",
+        "league/route": "^7.0",
         "league/flysystem": "^3.35.3",
         "vlucas/phpdotenv": "^5.8.1",
         "league/event": "^3.0",
         "psr/log": "*",
         "laminas/laminas-diactoros": "^3.10.1",
         "mathsgod/puxt-config": "^1.0",
-        "laminas/laminas-servicemanager": "^3.7",
-        "laminas/laminas-di": "^3.3",
-        "laminas/laminas-stratigility": "^3.14.2"
+        "laminas/laminas-servicemanager": "^4.5",
+        "laminas/laminas-stratigility": "^4.4.1"
     },
     "require-dev": {
         "hostlink/puxt-vue-loader": "^1.0",

@@ -25,9 +25,7 @@ use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
 use Twig\Extension\ExtensionInterface;
 use Twig\Loader\LoaderInterface;
-use Laminas\Di;
-use Laminas\Di\Container;
-use Laminas\Di\InjectorInterface;
+use Laminas\ServiceManager\AbstractFactory\ReflectionBasedAbstractFactory;
 use Laminas\Diactoros\ResponseFactory;
 use Laminas\HttpHandlerRunner\RequestHandlerRunner;
 use Laminas\HttpHandlerRunner\RequestHandlerRunnerInterface;
@@ -99,10 +97,7 @@ class App implements EventDispatcherAware, LoggerAwareInterface, RequestHandlerR
                 EventDispatcherInterface::class => $this->eventDispatcher(),
                 Config::class => $this->config,
             ],
-            "factories" => [
-                Di\ConfigInterface::class => Container\ConfigFactory::class,
-                Di\InjectorInterface::class => Container\InjectorFactory::class,
-            ]
+            "abstract_factories" => [ReflectionBasedAbstractFactory::class],
         ]);
         $this->serviceManager->setService(ServiceManager::class, $this->serviceManager);
         $this->serviceManager->setAllowOverride(true);
@@ -155,9 +150,9 @@ class App implements EventDispatcherAware, LoggerAwareInterface, RequestHandlerR
         return $this->attribute_middleware;
     }
 
-    function getInjector(): InjectorInterface
+    function getInjector(): Injector
     {
-        return $this->serviceManager->get(InjectorInterface::class);
+        return $this->serviceManager->get(Injector::class);
     }
 
     function useHead(array $head)
