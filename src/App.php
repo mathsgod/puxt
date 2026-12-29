@@ -424,7 +424,7 @@ class App implements EventDispatcherAware, LoggerAwareInterface, RequestHandlerR
         return $this->getTwig()->load($file);
     }
 
-    public function getTwig(LoaderInterface $loader = null)
+    public function getTwig(?LoaderInterface $loader = null)
     {
         if (!$loader) {
             $loader = new \Twig\Loader\FilesystemLoader($this->root);
